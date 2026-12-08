@@ -24,7 +24,7 @@ Use `--iterations 1 --batch-size 1` for a short training check. Use `--device cp
 
 ## Data and checkpoints
 
-Supply the prepared NumPy arrays and provide a local checkpoint with `--checkpoint` for inference. The YAML files specify the normalization, filenames, and bridge parameters.
+Data and checkpoint files are supplied separately. Supply the prepared NumPy arrays and provide a local checkpoint with `--checkpoint` for inference. The YAML files specify the normalization, filenames, and bridge parameters.
 
 - Place the Kolmogorov arrays under `data/kolmogorov/`. Each array has shape `[trajectory, time, height, width]`. The final 10% of trajectories form the held-out split.
 - Place the ocean arrays under `data/nwp/datasets/<split>/hr/` and `data/nwp/datasets/<split>/<coarse_product>/`. Each variable is stored in its own `[time, height, width]` array. Place the ocean mask at `data/nwp/static/mask_hr_448.npy`. The SST preset uses `lr_base`, and the velocity preset uses `lr_gauss_prefilter`.
@@ -34,6 +34,10 @@ Inference saves a `field_XXXXX.npz` per sample with the reconstructed ensemble, 
 
 The code was tested with small CPU runs for training, resumption, standalone inference, and ensemble inference. GPU checks covered a training step and one inference sample per benchmark. The archived Kolmogorov and velocity weights were checked separately. The SST preset uses the documented input product and current training statistics, so reproducing the archived SST figure also requires its original checkpoint and normalization.
 
+## Acknowledgements
+
+The repository includes network code adapted from [ResShift](https://github.com/zsyOAOA/ResShift).
+
 ## License
 
-The repository includes network code adapted from [ResShift](https://github.com/zsyOAOA/ResShift). The [S-Lab License 1.0](LICENSE) allows source redistribution and use for non-commercial purposes under its terms. Data and checkpoint files are supplied separately.
+The [S-Lab License 1.0](LICENSE) allows source redistribution and use for non-commercial purposes under its terms.
