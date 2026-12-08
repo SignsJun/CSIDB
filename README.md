@@ -20,7 +20,20 @@ python -m csidb infer --config configs/csidb_kolmogorov.yaml --data-root data --
 | Sea-surface temperature | `configs/csidb_sst.yaml` | `thetao` |
 | Ocean surface velocity | `configs/csidb_uv.yaml` | `u_eastward`, `v_northward` |
 
-Use `--iterations 1 --batch-size 1` for a short training check. Use `--device cpu` for CPU execution, or `python -m torch.distributed.run --standalone --nproc_per_node=4 -m csidb train ...` for distributed training. Use `--resume` with a training checkpoint from this repository or `--init-weights` to initialize from compatible archived weights.
+Use `--iterations 1 --batch-size 1` for a short training check and `--device cpu` for CPU execution. Use `--resume` with a training checkpoint from this repository or `--init-weights` to initialize from compatible archived weights.
+
+## Multi-GPU training
+
+This example trains Kolmogorov-flow vorticity on four GPUs on a single Linux node. CSIDB uses PyTorch DistributedDataParallel with NCCL and one process per GPU.
+
+```bash
+CUDA_VISIBLE_DEVICES=0,1,2,3 python -m torch.distributed.run \
+  --standalone --nproc_per_node=4 -m csidb train \
+  --device cuda --config configs/csidb_kolmogorov.yaml \
+  --data-root data --output runs/kolmogorov_ddp
+```
+
+The YAML `training.batch_size` is the global batch size and must be divisible by the GPU count. The Kolmogorov preset uses 16 samples per update, or 4 per GPU in this example. Use `--batch-size` to set the batch size per GPU and `--microbatch-size` to control how many local samples are processed per forward pass. To use a different number of GPUs, update both `CUDA_VISIBLE_DEVICES` and `--nproc_per_node`.
 
 ## Data and checkpoints
 
