@@ -1,0 +1,69 @@
+data_root: ./data
+data:
+  kind: vorticity
+  directory: kolmogorov
+  reference: kf_2d_re1000_256_40seed_hr.npy
+  coarse: kf_2d_re1000_256_40seed_lr_gaussian_sigma4_up.npy
+  test_coarse: kf_2d_re1000_256_40seed_lr_gaussian_sigma4_bicubic_up.npy
+  window: 3
+  stride: 1
+  held_out_fraction: 0.1
+  mean:
+  - -2.2703574e-08
+  - -2.2703574e-08
+  - -2.2703574e-08
+  std:
+  - 0.20890153
+  - 0.20890153
+  - 0.20890153
+checkpoint: null
+model:
+  grid_size: 256
+  in_channels: 3
+  out_channels: 3
+  model_channels: 128
+  channel_mult:
+  - 1
+  - 2
+  - 2
+  - 4
+  num_res_blocks:
+  - 2
+  - 2
+  - 2
+  - 2
+  attention_resolutions:
+  - 64
+  - 32
+  - 16
+  - 8
+  num_head_channels: 32
+  dropout: 0.1
+  conv_resample: true
+  use_scale_shift_norm: true
+  resblock_updown: false
+  swin_depth: 2
+  swin_embed_dim: 192
+  window_size: 8
+  mlp_ratio: 4
+  condition_on_mask: false
+bridge:
+  steps: 4
+  sigma: 2.0
+  min_noise_level: 0.2
+  terminal_sqrt_gamma: 0.99
+  schedule_power: 0.3
+  weighted_mse: false
+training:
+  learning_rate: 0.0001
+  warmup_iterations: 500
+  batch_size: 16
+  microbatch_size: 16
+  iterations: 50000
+  ema_decay: 0.9999
+  save_every: 5000
+  log_every: 500
+  seed: 123456
+  amp: true
+  schedule: cosine
+  min_learning_rate: 0.00002

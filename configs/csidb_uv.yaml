@@ -1,0 +1,64 @@
+data_root: ./data
+data:
+  kind: ocean
+  directory: nwp
+  variables:
+  - u_eastward
+  - v_northward
+  coarse_product: lr_gauss_prefilter
+  mask: static/mask_hr_448.npy
+  ocean_mask_value: 1
+  mean:
+  - 0.0010379987070336938
+  - 0.026802122592926025
+  std:
+  - 0.24498781561851501
+  - 0.21582013368606567
+checkpoint: null
+model:
+  grid_size: 448
+  in_channels: 2
+  model_channels: 160
+  out_channels: 2
+  attention_resolutions:
+  - 112
+  - 56
+  - 28
+  dropout: 0
+  channel_mult:
+  - 1
+  - 2
+  - 2
+  - 4
+  num_res_blocks:
+  - 2
+  - 2
+  - 2
+  - 2
+  conv_resample: true
+  num_head_channels: 32
+  use_scale_shift_norm: true
+  resblock_updown: false
+  swin_depth: 2
+  swin_embed_dim: 192
+  window_size: 8
+  mlp_ratio: 4
+  condition_on_mask: true
+bridge:
+  steps: 4
+  sigma: 2.0
+  min_noise_level: 0.2
+  terminal_sqrt_gamma: 0.99
+  schedule_power: 0.3
+  weighted_mse: false
+training:
+  learning_rate: 0.00005
+  warmup_iterations: 2500
+  batch_size: 8
+  microbatch_size: 2
+  iterations: 40000
+  ema_decay: 0.999
+  save_every: 10000
+  log_every: 200
+  seed: 123456
+  amp: true
